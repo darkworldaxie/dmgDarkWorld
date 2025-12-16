@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nik3LoDeuM — DMG-Calculate (NKL ALL STAR)</title>
+<style>
+/* ESTILOS BASE */
+body {
+    font-family: Inter, system-ui; 
+    background: #0d1117; 
+    color: #e6eef8; 
+    margin: 0; 
+    padding: 20px; 
+    /* ESTO ES FLEX EN ESCRITORIO */
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start; 
+    min-height: 100vh;
+    background-image: url('img/fondo_axie.jpg'); 
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative; 
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 17, 23, 0.85); 
+    backdrop-filter: blur(5px); 
+    z-index: -1; 
+}
+/* Estilos generales */
+.wrapper{width:100%; max-width:1200px; padding:20px; text-align:center; z-index: 1;} 
+
+/* Encabezado con logo */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px; 
+    font-size: 26px;
+    gap: 10px; 
+    font-weight: bold;
+}
+.header-logo {
+    width: 32px; 
+    height: 32px;
+    object-fit: contain;
+}
+
+/* CLAVE RESPONSIVA: Permite que las tarjetas fluyan a la siguiente línea */
+.axie-grid{display:flex; justify-content:center; gap:20px; margin-top:20px; flex-wrap: wrap;} 
+
+/* Borde a cada Axie Card */
+.axie-card{
+    background:#161b22; 
+    border-radius:14px; 
+    padding:16px; 
+    width:320px; 
+    box-shadow:0 0 18px rgba(0,0,0,0.4); 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    position:relative;
+    border: 2px solid #0ff; 
+}
+
+/* ------------------------------------------------ */
+/* CONTROL DE ESCUDO FRÁGIL (AJUSTES FINALES) */
+/* ------------------------------------------------ */
+.fragile-control-box {
+    position: absolute;
+    bottom: 5px; 
+    left: 5px;
+    display: flex; /* Ambos elementos se alinean horizontalmente */
+    align-items: center; 
+    gap: 4px; /* Pequeño espacio entre el botón y el input */
+    z-index: 2;
+    padding: 0;
+    background: none;
+    border: none;
+}
+.fragile-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; /* Tamaño del botón */
+    height: 32px; /* Tamaño del botón */
+    padding: 0; 
+    border-radius: 6px;
+    border: 1px solid #ff0055;
+    background: #0d1117;
+    cursor: pointer;
+    line-height: 1; 
+}
+.fragile-control-box .shield-icon {
+    width: 20px; 
+    height: 20px;
+    object-fit: contain;
+}
+.shield-input-area {
+    display: none; /* Inicialmente oculto */
+    align-items: center;
+    gap: 3px; 
+    
+    /* Estilo de la caja de input/apply */
+    padding: 2px 5px; 
+    border-radius: 6px; 
+    border: 1px solid #ff0055; 
+    background: #0d1117; 
+    height: 32px; /* Asegura que la altura sea similar al botón */
+    box-sizing: border-box; /* Incluye padding y border en la altura */
+}
+.fragile-control-box input {
+    width: 30px; 
+    padding: 2px; 
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #2a3342;
+    background: #0d1117;
+    color: #fff;
+    font-size: 11px; 
+    
+    /* QUITAR FLECHAS */
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+.fragile-control-box input::-webkit-inner-spin-button, 
+.fragile-control-box input::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+.fragile-control-box .apply-btn {
+    padding: 3px 6px; 
+    border-radius: 4px;
+    border: none;
+    background: #00aaff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 10px; 
+    line-height: normal; /* Asegura que el texto esté centrado verticalmente */
+}
+.fragile-control-box .apply-btn:hover {
+    background: #33bbff;
+}
+
+
+/* Botón de reset individual de Axie (Posición inferior derecha) */
+.reset-axie-btn {
+    position: absolute;
+    bottom: 5px; 
+    right: 5px;
+    width: auto;
+    padding: 4px 10px; 
+    height: auto;
+    border-radius: 8px; 
+    background: #ff0055; 
+    color: #fff;
+    border: 2px solid #000;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: normal;
+    transition: background 0.1s;
+    z-index: 2;
+}
+.reset-axie-btn:hover {
+    background: #ff4488;
+}
+
+/* --- SOLUCIÓN CRÍTICA DE ALINEACIÓN DE CARTAS --- */
+/* NUEVO: Contenedor para asegurar alineación de cartas */
+.optional-controls-container {
+    min-height: 40px; 
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+}
+
+/* Reducción de margin-top en el box de botones para que el contenedor controle el espacio */
+.risky-beast-box {
+    margin-top: 6px; 
+    display:flex; 
+    gap:6px; 
+    justify-content:center;
+}
+/* --------------------------------------------- */
+
+
+/* ALINEACIÓN: Estilos para compensar botones especiales */
+.axie-card[data-has-buttons="true"] .cards-row {
+    margin-top: 0; 
+}
+.cards-row{
+    display:flex; 
+    gap:10px; 
+    margin-top:5px; /* Pequeño ajuste después del contenedor opcional */
+    justify-content:center;
+    flex-wrap: wrap; 
+} 
+
+/* NUEVO: Controles de carta individuales (para agrupar botón, modificadores y reset) */
+.card-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px; 
+}
+
+/* NUEVO: Fila para botones de Aumento/Reducción (horizontal) */
+.modifier-row {
+    display: flex;
+    gap: 4px;
+}
+
+.axie-img{width:150px; height:150px; object-fit:contain; margin-bottom:10px; cursor:pointer;}
+.card-btn{width:64px; height:64px; border-radius:10px; border:2px solid #2a3342; background:#11161d; padding:0; cursor:pointer; transition:.15s; display:flex; align-items:center; justify-content:center; position:relative;}
+.card-btn img{width:100%; height:100%; object-fit:contain; border-radius:8px;}
+.card-btn:hover{border-color:#0ff; box-shadow:0 0 10px rgba(0,255,255,0.5);}
+.counter{position:absolute; top:-10px; right:-10px; background:#0ff; color:#000; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold;}
+
+/* ESTILOS BOTONES DE MODIFICACIÓN */
+.reduce-btn, .amplify-btn, .reset-reduction-btn {
+    width: 25px; 
+    height: 25px;
+    border-radius: 6px;
+    background: #11161d;
+    padding: 2px; 
+    cursor: pointer;
+    transition: background 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid #2a3342; 
+}
+
+/* FIX: ESTILO PARA LAS IMÁGENES DENTRO DE LOS BOTONES DE MODIFICACIÓN */
+.reduce-btn img, .amplify-btn img, .reset-reduction-btn img {
+    width: 100%; 
+    height: 100%;
+    object-fit: contain; 
+}
+
+/* === INICIO DE ARREGLO DE COLORES DE BORDES === */
+.reduce-btn {
+    border-color: #ff0000; 
+}
+.reduce-btn:hover {
+    background: #330000; 
+}
+
+.amplify-btn {
+    border-color: #00cc00; 
+}
+.amplify-btn:hover {
+    background: #003300; 
+}
+
+.reset-reduction-btn {
+    border-color: #00aaff; 
+}
+.reset-reduction-btn:hover {
+    background: #001f33; 
+}
+/* === FIN DE ARREGLO DE COLORES DE BORDES === */
+
+
+/* Contador de Reducción */
+.reduction-counter {
+    position: absolute;
+    top: -5px; 
+    right: -5px;
+    background: #ff0055; 
+    color: #fff;
+    width: 12px; 
+    height: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: bold;
+    padding: 2px;
+    line-height: 1; 
+}
+
+/* Contador de Aumento */
+.amplification-counter {
+    position: absolute;
+    top: -5px; 
+    right: -5px;
+    background: #ffcc00; 
+    color: #000;
+    width: 12px; 
+    height: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: bold;
+    padding: 2px;
+    line-height: 1; 
+}
+
+
+.damage-display{margin-top:10px; font-size:18px; font-weight:bold;}
+.total-damage{margin-top:20px; font-size:22px; font-weight:bold;} 
+
+/* === ARREGLO DE POPUP DE SELECCIÓN DE AXIE === */
+.select-popup{
+    position:fixed; 
+    top:50%; 
+    left:50%; 
+    transform:translate(-50%, -50%); 
+    background:#11161d; 
+    border:2px solid #0ff; 
+    border-radius:12px; 
+    padding:20px; 
+    display:none; 
+    flex-direction:row; 
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap:10px; 
+    z-index:10;
+    max-height: 80vh; 
+    overflow-y: auto; 
+}
+.overlay{position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; z-index:5;}
+
+/* Estilo para simular transparencia en el pop-up */
+#selectPopup button {
+    background: transparent; 
+    border: none; 
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+/* Contenedor de botones de clase */
+.class-row{display:flex; gap:8px; margin-top:8px;}
+/* Botones de clase (ahora con imágenes) */
+.class-btn{
+    padding:6px 4px; 
+    background:#11161d; 
+    border:2px solid #2a3342; 
+    border-radius:10px; 
+    cursor:pointer; 
+    color:#e6eef8; 
+    transition:.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+.class-btn.active{border-color:#0ff; box-shadow:0 0 8px rgba(0,255,255,0.6); background:#0d2b2b;}
+.class-icon {
+    width: 16px; 
+    height: 16px;
+    object-fit: contain;
+}
+
+/* Estilos de la caja de Risky Beast/Fish */
+.risky-beast-box, .risky-box {
+    display:flex; 
+    gap:6px; 
+    justify-content:center;
+}
+.risky-beast-box button, .risky-box button {
+    padding:4px 10px; 
+    border-radius:8px; 
+    background:#11161d; 
+    border:2px solid #2a3342; 
+    color:#e6eef8; 
+    cursor:pointer;
+}
+.risky-beast-box button.active, .risky-box button.active {
+    border-color:#0ff;
+}
+
+/* Calculadora (Desktop: Fija en la esquina inferior izquierda) */
+#calculator{
+    position:fixed; 
+    bottom:20px; 
+    left:20px; 
+    width:220px; 
+    background:#11161d; 
+    border:2px solid #0ff; 
+    border-radius:12px; 
+    padding:10px; 
+    color:#0ff; 
+    font-family:monospace; 
+    z-index:100;
+}
+#calc-display{
+    width:100%; 
+    background:#0d1117; 
+    border:1px solid #2a3342; 
+    border-radius:6px; 
+    padding:8px; 
+    text-align:right; 
+    font-size:20px; 
+    margin-bottom:6px; 
+    min-height:28px; 
+    color:#0ff;
+    box-sizing: border-box; 
+}
+.calc-buttons{display:grid; grid-template-columns:repeat(4,1fr); gap:4px;}
+.calc-btn{width:100%; height:40px; border-radius:6px; border:none; background:#0d1117; color:#0ff; cursor:pointer; font-size:16px; transition:.1s;}
+.calc-btn:hover{background:#0ff;color:#000;}
+.calc-btn.clear-btn {grid-column: span 4;}
+#resetBtn{margin-top:20px; padding:10px 20px; border:none; border-radius:10px; background:#0ff; color:#000; cursor:pointer;}
+
+
+/* ======================================================= */
+/* MEDIAS QUERIES (ESTILOS RESPONSIVOS PARA MÓVILES) */
+/* ======================================================= */
+
+@media (max-width: 768px) {
+    
+    /* ***** REINICIO CRÍTICO DEL BODY PARA FLUJO MÓVIL ***** */
+    body {
+        /* Desactiva el flexbox para que el contenido fluya verticalmente */
+        display: block; 
+        padding: 10px; 
+    }
+    
+    .wrapper {
+        padding: 0;
+        margin: 0 auto; 
+    }
+    
+    .main-header {
+        font-size: 20px; 
+        flex-direction: column; 
+    }
+    .header-logo {
+        margin-bottom: 5px;
+    }
+    
+    .axie-grid {
+        gap: 30px; 
+    }
+    
+    .axie-card {
+        width: 90%; 
+        max-width: 350px; 
+    }
+    
+    /* CORRECCIÓN FINAL DE LA CALCULADORA */
+    #calculator {
+        position: static; 
+        
+        /* Neutraliza todas las posibles coordenadas de fixed */
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important; 
+        
+        /* Estilos de tamaño y centrado para la vista móvil */
+        width: 90%;
+        max-width: 350px; 
+        
+        /* Margen: Arriba (30px), Lados (auto para centrar), Abajo (30px) */
+        margin: 30px auto 30px; 
+        
+        z-index: 1; 
+    }
+
+    .card-btn {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .cards-row {
+        gap: 15px; 
+    }
+    
+    /* AJUSTE DEL POPUP PARA MÓVIL */
+    .select-popup {
+        width: 95%; 
+        max-width: 450px; 
+        padding: 10px;
+    }
+    
+    /* AJUSTE MOVIL: Control de Escudo */
+    .fragile-control-box {
+        position: static;
+        justify-content: center;
+        margin-top: 10px;
+        border: none;
+        background: none;
+        padding: 0;
+        /* Vuelve a poner el display flex en movil */
+        display: flex;
+    }
+    .fragile-control-box .shield-input-area.active {
+        display: flex;
+    }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<h1 class="main-header">
+    DMG-Calculator Dark World 👽Nik3LoDeuM👽 — NKL ALL STAR 
+    <img src="img/logo.png" alt="NKL ALL STARS Logo" class="header-logo"> 
+</h1> 
+
+<div class="axie-grid" id="axieGrid"></div>
+
+<div class="total-damage">Total: <span id="totalDamageValue">0</span></div> 
+<button id="resetBtn">Resetear todo</button>
+
+<div class="overlay" id="overlay"></div>
+<div class="select-popup" id="selectPopup"></div>
+</div>
+
+<div id="calculator">
+  <div id="calc-display">0</div>
+  <div class="calc-buttons">
+    <button class="calc-btn">7</button><button class="calc-btn">8</button><button class="calc-btn">9</button><button class="calc-btn">/</button>
+    <button class="calc-btn">4</button><button class="calc-btn">5</button><button class="calc-btn">6</button><button class="calc-btn">*</button>
+    <button class="calc-btn">1</button><button class="calc-btn">2</button><button class="calc-btn">3</button><button class="calc-btn">-</button>
+    <button class="calc-btn">0</button><button class="calc-btn">.</button><button class="calc-btn">=</button><button class="calc-btn">+</button>
+    <button class="calc-btn clear-btn">C</button>
+  </div>
+</div>
+
+<script>
+// ====================== OBJETO DE DAÑOS ======================
+const DAMAGE = {
+  // Base es solo la referencia. Los valores 'solo' y 'combo' son el daño final.
+  goda: { base: 110, solo: { bestia: 130, planta: 149, pez: 110 }, combo: { bestia: 126, planta: 145, pez: 107 } },
+  scaly: { base: 110, solo: { bestia: 95, planta: 112, pez: 129 }, combo: { bestia: 97, planta: 109, pez: 126 } },
+  chancla: { base: 100, solo: { bestia: 100, planta: 114, pez: 85 }, combo: { bestia: 93, planta: 111, pez: 82 } },
+  catteil: { base: 9, solo: { bestia: 9, planta: 10, pez: 12 }, combo: { bestia: 8, planta: 10, pez: 12 } }, 
+  
+  // Risky Fish - Valores actualizados
+  risky: { 
+      base: 151, 
+      solo: { bestia: 151, planta: 112, pez: 132 }, 
+      combo: { bestia: 162, planta: 119, pez: 141 } 
+  },
+  scaly_mid: { base: 110, solo: { bestia: 89, planta: 105, pez: 120 }, combo: { bestia: 95, planta: 112, pez: 129 } },
+  fragil: { base: 10, solo: { bestia: 10, planta: 11, pez: 8 }, combo: { bestia: 10, planta: 12, pez: 9 } }, 
+  koi: { base: 160, solo: { bestia: 177, planta: 130, pez: 154 }, combo: { bestia: 189, planta: 139, pez: 164 } },
+  
+  // Risky Beast (Flecha)
+  risky_beast: { 
+    base: { con: 100, sin: 200 }, 
+    solo: { bestia: { con: 100, sin: 200 }, planta: { con: 114, sin: 229 }, pez: { con: 85, sin: 170 } },
+    combo: { bestia: { con: 97, sin: 194 }, planta: { con: 111, sin: 223 }, pez: { con: 82, sin: 165 } }
+  },
+  // Cotton (Daño 0)
+  cotton: { base: 0, solo: { bestia: 0, planta: 0, pez: 0 }, combo: { bestia: 0, planta: 0, pez: 0 } },
+};
+
+// ====================== AXIES POOL (Añadido 'shield' y 'totalHitsAtLastShieldApply') ======================
+const AXIES_POOL = [
+  { id: 1, name: 'Front', img: 'img/front.png', class: 'pez', shield: 0, totalHitsAtLastShieldApply: 0, cards: [ 
+    { key: 'goda', img: 'img/goda.png', reduction: 0, amplification: 0 }, 
+    { key: 'scaly', img: 'img/scaly lunge.png', reduction: 0, amplification: 0 }, 
+    { key: 'chancla', img: 'img/chancla.png', reduction: 0, amplification: 0 }, 
+    { key: 'catteil', img: 'img/catteil.png', reduction: 0, amplification: 0 }
+  ]},
+  { id: 2, name: 'Mid', img: 'img/mid.png', class: 'pez', risky: 3, shield: 0, totalHitsAtLastShieldApply: 0, cards: [ 
+    { key: 'risky', img: 'img/risky fish.png', reduction: 0, amplification: 0 }, 
+    { key: 'scaly_mid', img: 'img/scaly lunge.png', reduction: 0, amplification: 0 },
+    { key: 'fragil', img: 'img/fragil.png', reduction: 0, amplification: 0 }, 
+    { key: 'koi', img: 'img/koi.png', reduction: 0, amplification: 0 }
+  ]},
+  { id: 3, name: 'Back', img: 'img/back.png', class: 'pez', team: 'con', shield: 0, totalHitsAtLastShieldApply: 0, cards: [ 
+    { key: 'goda', img: 'img/goda.png', reduction: 0, amplification: 0 }, 
+    { key: 'scaly', img: 'img/scaly lunge.png', reduction: 0, amplification: 0 },
+    { key: 'risky_beast', img: 'img/flecha.png', reduction: 0, amplification: 0 }, 
+    { key: 'cotton', img: 'img/cotton.png', reduction: 0, amplification: 0 } 
+  ]}
+];
+
+// Solo mantenemos 3 Axies para el GRID
+let GRID_AXIES=[
+  JSON.parse(JSON.stringify(AXIES_POOL[0])),
+  JSON.parse(JSON.stringify(AXIES_POOL[1])),
+  JSON.parse(JSON.stringify(AXIES_POOL[2]))
+];
+const MAX_CARDS=4;
+
+// Definiciones de imágenes para los botones de clase
+const CLASS_ICONS = {
+    bestia: [
+        { src: 'img/beast.png', alt: 'Beast' },
+        { src: 'img/mech.png', alt: 'Mech' },
+        { src: 'img/bug.png', alt: 'Bug' }
+    ],
+    pez: [
+        { src: 'img/aquatic.png', alt: 'Aquatic' },
+        { src: 'img/dawn.png', alt: 'Dawn' },
+        { src: 'img/bird.png', alt: 'Bird' }
+    ],
+    planta: [
+        { src: 'img/plant.png', alt: 'Plant' },
+        { src: 'img/dusk.png', alt: 'Dusk' },
+        { src: 'img/reptile.png', alt: 'Reptile' }
+    ]
+};
+
+function renderGrid(){
+  const grid=document.getElementById("axieGrid");
+  grid.innerHTML="";
+  GRID_AXIES.forEach((axie,index)=>{
+    const div=document.createElement("div");
+    div.className="axie-card";
+    div.dataset.index=index;
+
+    // Obtener el valor actual del escudo (o 0 si no se ha establecido)
+    const initialShieldValue = axie.shield || 0; 
+    
+    let cardsHTML=axie.cards.map((c,i)=>`
+      <div class="card-controls">
+          <button class="card-btn" data-card="${i}">
+            <img src="${c.img}">
+            <div class="counter">${c.count || 0}</div>
+          </button>
+          
+          <div class="modifier-row">
+              <button class="reduce-btn" data-card="${i}">
+                  <img src="img/low.png" alt="-20%" title="Reducir 20% el daño">
+                  <div class="reduction-counter">${c.reduction}</div>
+              </button>
+              <button class="amplify-btn" data-card="${i}">
+                  <img src="img/attack-up.png" alt="+20%" title="Aumentar 20% el daño">
+                  <div class="amplification-counter">${c.amplification || 0}</div>
+              </button>
+          </div>
+          
+          <button class="reset-reduction-btn" data-card="${i}">
+              <img src="img/refrech.png" alt="Reiniciar Reducción/Aumento" title="Reiniciar reducción/aumento">
+          </button>
+      </div>
+    `).join('');
+
+    // === GENERACIÓN DE CONTROLES OPCIONALES ===
+    const hasRiskyBeast = axie.cards.some(c => c.key === 'risky_beast');
+    let riskyBeastHTML = '';
+    if (hasRiskyBeast) {
+        riskyBeastHTML = `<div class="risky-beast-box">
+            <button data-team="con" class="${axie.team === 'con' ? 'active' : ''}">Con team</button>
+            <button data-team="sin" class="${axie.team === 'sin' ? 'active' : ''}">Sin team</button>
+        </div>`;
+    }
+
+    const hasRiskyFish = axie.cards.some(c => c.key === 'risky');
+    let riskyFishHTML = '';
+    if (hasRiskyFish) {
+        riskyFishHTML = `<div class="risky-box">
+            <button data-risky="1" class="${axie.risky === 1 ? 'active' : ''}">1 Axie</button>
+            <button data-risky="2" class="${axie.risky === 2 ? 'active' : ''}">2 Axies</button>
+            <button data-risky="3" class="${axie.risky === 3 ? 'active' : ''}">3 Axies</button>
+        </div>`;
+    }
+    
+    // Función para generar los iconos del botón
+    const generateClassIcons = (className) => {
+        return CLASS_ICONS[className].map(icon => 
+            `<img src="${icon.src}" alt="${icon.alt}" class="class-icon">`
+        ).join('');
+    };
+
+
+    div.innerHTML=`
+      <img src="${axie.img}" class="axie-img">
+      <div class="class-row">
+        <button class="class-btn ${axie.class==='bestia'?'active':''}" data-class="bestia">
+            ${generateClassIcons('bestia')}
+        </button>
+        <button class="class-btn ${axie.class==='planta'?'active':''}" data-class="planta">
+            ${generateClassIcons('planta')}
+        </button>
+        <button class="class-btn ${axie.class==='pez'?'active':''}" data-class="pez">
+            ${generateClassIcons('pez')}
+        </button>
+        </div>
+      
+      <div class="optional-controls-container">
+          ${riskyFishHTML}
+          ${riskyBeastHTML}
+      </div>
+
+      <div class="cards-row">${cardsHTML}</div>
+      <div class="damage-display" id="axie${index}Damage">0</div>
+
+      <div class="fragile-control-box">
+          <button class="fragile-toggle-btn" data-index="${index}" title="Escudo Frágil. Clic para ingresar valor.">
+              <img src="img/fragile.png" alt="Fragile Shield" class="shield-icon">
+          </button>
+          
+          <div class="shield-input-area" id="axie${index}InputArea" style="display: none;">
+              <input type="number" min="0" max="9999" maxlength="4" placeholder="0" value="${initialShieldValue > 0 ? initialShieldValue : ''}" data-index="${index}" class="shield-input" data-calc-ignore>
+              <button class="apply-btn" data-index="${index}">Apply</button>
+          </div>
+      </div>
+      
+      <button class="reset-axie-btn" data-index="${index}">Reset</button> 
+    </div>`;
+    grid.appendChild(div);
+  });
+  attachEvents();
+  // Al renderizar, actualizar el daño inicial
+  document.querySelectorAll(".axie-card").forEach(updateDamage);
+  updateTotalDamage();
+}
+renderGrid();
+
+/**
+ * FUNCIÓN HELPER: Calcula el total de hits jugados en el Axie.
+ * @param {number} index - Índice del Axie.
+ * @returns {number} El número total de golpes contados.
+ */
+function getTotalHitsPlayed(index) {
+    const axieDiv = document.querySelector(`.axie-card[data-index="${index}"]`);
+    if (!axieDiv) return 0;
+    const cardCounts = [...axieDiv.querySelectorAll(".card-btn .counter")].map(c=>parseInt(c.textContent));
+    return cardCounts.reduce((a,b)=>a+b,0);
+}
+
+// FUNCIÓN: Resetear solo el daño de un Axie
+function resetAxieDamage(axieDiv) {
+    const index = axieDiv.dataset.index;
+    const axie = GRID_AXIES[index];
+
+    // 1. Resetear contadores de uso de cartas
+    axieDiv.querySelectorAll(".card-btn .counter").forEach(counter => {
+        counter.textContent = '0';
+    });
+    
+    // 2. Resetear contadores de reducción y AUMENTO de daño
+    axie.cards.forEach(card => {
+        card.reduction = 0;
+        card.amplification = 0; 
+    });
+    axieDiv.querySelectorAll(".reduction-counter").forEach(counter => {
+        counter.textContent = '0';
+    });
+    axieDiv.querySelectorAll(".amplification-counter").forEach(counter => { 
+        counter.textContent = '0';
+    });
+    
+    // 3. Resetear Escudo Frágil y su estado de aplicación
+    axie.shield = 0;
+    axie.totalHitsAtLastShieldApply = 0; // CRÍTICO: Resetear el marcador de hits
+    
+    const shieldInput = axieDiv.querySelector(".shield-input");
+    if (shieldInput) shieldInput.value = ''; // Limpia el valor mostrado
+
+    // LÓGICA DE VISIBILIDAD DE CONTROL: Ocultar el input 
+    const inputArea = axieDiv.querySelector(`#axie${index}InputArea`);
+    if (inputArea) inputArea.style.display = 'none';
+
+    // 4. Recalcular el daño de ese Axie a 0
+    updateDamage(axieDiv);
+    
+    // 5. Actualizar el total global
+    updateTotalDamage();
+}
+
+
+function attachEvents(){
+  document.querySelectorAll(".axie-img").forEach(img=>{img.addEventListener("click",()=>{openSelector(img.parentElement.dataset.index);});});
+  
+  // Listener para el botón de reset individual
+  document.querySelectorAll(".reset-axie-btn").forEach(btn=>{
+      btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          resetAxieDamage(btn.closest(".axie-card"));
+      });
+  });
+  
+  // Listener para el botón TOGGLE del Escudo Frágil (CORREGIDO: El botón ya no se oculta)
+  document.querySelectorAll(".fragile-toggle-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const parent = btn.closest(".axie-card");
+          const inputArea = parent.querySelector(".shield-input-area");
+          
+          // Simplemente hacemos un toggle del display del input/apply
+          if (inputArea.style.display === 'flex') {
+              inputArea.style.display = 'none';
+          } else {
+              inputArea.style.display = 'flex';
+          }
+          // El botón 'fragile-toggle-btn' permanece visible en todo momento.
+      });
+  });
+
+  // Listener para el botón "Apply" del Escudo Frágil (REMOVIDO: Ocultar el input)
+  document.querySelectorAll(".fragile-control-box .apply-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const index = btn.dataset.index;
+          const axie = GRID_AXIES[index];
+          const parent = btn.closest(".axie-card");
+          const shieldInput = parent.querySelector(".shield-input");
+          
+          // Limitar la longitud a 4 caracteres y asegurar que es un número
+          const shieldValue = Math.min(9999, parseInt(shieldInput.value) || 0); 
+          
+          axie.shield = shieldValue; // Guarda el valor inicial para el cálculo
+          
+          // CRÍTICO: Registra la cantidad TOTAL de hits jugados hasta este punto
+          axie.totalHitsAtLastShieldApply = getTotalHitsPlayed(index);
+          
+          // Actualizar el valor del input con el valor aplicado
+          shieldInput.value = shieldValue > 0 ? shieldValue : '';
+          
+          // NOTA: El input permanece visible.
+
+          updateDamage(parent);
+          updateTotalDamage();
+      });
+  });
+
+  // Listener para cambio de clase
+  document.querySelectorAll(".class-btn").forEach(btn=>{btn.addEventListener("click",()=>{
+    const parent=btn.closest(".axie-card"),index=parent.dataset.index;
+    GRID_AXIES[index].class=btn.dataset.class;
+    parent.querySelectorAll(".class-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    updateDamage(parent);updateTotalDamage();
+  });});
+  
+  // Listener para Risky Beast
+  document.querySelectorAll(".risky-beast-box button").forEach(btn=>{btn.addEventListener("click",()=>{
+    const parent=btn.closest(".axie-card"),index=parent.dataset.index;
+    const axie = GRID_AXIES[index];
+    if (axie.cards.some(c=>c.key==='risky_beast')) {
+        axie.team=btn.dataset.team;
+        parent.querySelectorAll(".risky-beast-box button").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        updateDamage(parent);updateTotalDamage();
+    }
+  });});
+  
+  // Listener para Risky Fish (Axies Vivos)
+  document.querySelectorAll(".risky-box button").forEach(btn=>{btn.addEventListener("click",()=>{
+    const parent=btn.closest(".axie-card"),index=parent.dataset.index;
+    const axie = GRID_AXIES[index];
+    if (axie.cards.some(c=>c.key==='risky')) {
+        axie.risky=parseInt(btn.dataset.risky);
+        parent.querySelectorAll(".risky-box button").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        updateDamage(parent);updateTotalDamage();
+    }
+  });});
+  
+  // Listener de incremento de cartas
+  document.querySelectorAll(".card-btn").forEach(btn=>{btn.addEventListener("click",e=>{
+    e.stopPropagation();
+    const parent=btn.closest(".axie-card"), index=parent.dataset.index;
+    const cardIndex=btn.dataset.card;
+
+    const counters=[...parent.querySelectorAll('.counter')].map(c=>parseInt(c.textContent));
+    let total=counters.reduce((a,b)=>a+b,0);
+    
+    let counter=btn.querySelector(".counter"),count=parseInt(counter.textContent);
+    
+    count=(count+1)%3;
+    if(total - parseInt(counter.textContent) + count > MAX_CARDS){count=0;}
+
+    counter.textContent=count;
+
+    updateDamage(parent);updateTotalDamage();
+  });});
+  
+  // ====================== LISTENERS DE MODIFICACIÓN DE DAÑO ======================
+  
+  // Listeners para Reducción, Aumento y Reset de Daño (Mantenidos)
+  document.querySelectorAll(".reduce-btn, .amplify-btn, .reset-reduction-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const parent = btn.closest(".axie-card"), index = parent.dataset.index;
+          const cardIndex = btn.dataset.card;
+          const cardData = GRID_AXIES[index].cards[cardIndex];
+
+          if (btn.classList.contains("reduce-btn") && cardData.reduction < 5) {
+              cardData.reduction++;
+              btn.querySelector(".reduction-counter").textContent = cardData.reduction;
+          } else if (btn.classList.contains("amplify-btn") && cardData.amplification < 5) {
+              cardData.amplification++;
+              btn.querySelector(".amplification-counter").textContent = cardData.amplification;
+          } else if (btn.classList.contains("reset-reduction-btn")) {
+              cardData.reduction = 0;
+              cardData.amplification = 0; 
+              const controls = btn.closest(".card-controls");
+              controls.querySelector(".reduction-counter").textContent = 0;
+              controls.querySelector(".amplification-counter").textContent = 0; 
+          }
+          
+          updateDamage(parent);
+          updateTotalDamage();
+      });
+  });
+}
+
+function updateDamage(axieDiv){
+  const i=axieDiv.dataset.index,axie=GRID_AXIES[i];
+  let totalDamageToLife = 0; // Total de daño que penetra el escudo y va a la "vida"
+  
+  // Usamos el escudo inicial del Axie (se actualiza solo al presionar Apply)
+  let currentShield = axie.shield || 0; 
+  let hitsProcessedCount = 0; // Contador secuencial de cada golpe/hit
+  const lastShieldApplyHitCount = axie.totalHitsAtLastShieldApply || 0; // Hits jugados antes del último Apply
+
+  const cardCounts = [...axieDiv.querySelectorAll(".card-btn .counter")].map(c=>parseInt(c.textContent));
+  const totalCardsPlayed = cardCounts.reduce((a,b)=>a+b,0);
+  const anyCombo = totalCardsPlayed > 1; 
+  
+  // Itera sobre las 4 cartas en el orden de la pantalla (index 0, 1, 2, 3)
+  axie.cards.forEach((card, idx) => {
+    const count = cardCounts[idx]; 
+    if(count === 0) return;
+
+    const key = card.key; 
+    let dmgSet = DAMAGE[key]; 
+    let combo = anyCombo ? "combo" : "solo";
+    let clase = axie.class; 
+    
+    if (!dmgSet) { return; } 
+
+    // 1. CALCULAR DAÑO BASE Y MODIFICADORES DE CLASE
+    const reductionCount = card.reduction; 
+    const amplificationCount = card.amplification; 
+    let baseDmg = dmgSet.base; 
+    
+    if (key === "risky_beast") { 
+        const team = axie.team || 'con';
+        baseDmg = dmgSet.base[team]; 
+    } else if (key === "risky") {
+        baseDmg = dmgSet.base; // 151
+    }
+    
+    const fullBaseDmg = baseDmg;
+
+    // Modificador combinado de reducción/aumento
+    const combinedModifier = 1 + (0.20 * amplificationCount) - (0.20 * reductionCount);
+    const modifiedBaseDmg = Math.max(0, fullBaseDmg * combinedModifier);
+    
+    // Multiplicador de clase/combo
+    let multiplier = 1;
+    let originalBase = fullBaseDmg;
+
+    if (key === "risky_beast") { 
+        const team = axie.team || 'con'; 
+        const originalDmg = dmgSet[combo][clase][team]; 
+        originalBase = dmgSet.base[team];
+        multiplier = originalBase > 0 ? (originalDmg / originalBase) : 1; 
+    } else if (key === "risky") {
+        let originalDmg = dmgSet[combo][clase]; 
+        originalBase = dmgSet.base; 
+        multiplier = originalBase > 0 ? (originalDmg / originalBase) : 1; 
+    } else {
+        const originalDmg = dmgSet[combo][clase];
+        multiplier = originalBase > 0 ? (originalDmg / originalBase) : 1;
+    }
+    
+    // Daños finales (ya afectados por clase/combo)
+    const finalFullDmg = fullBaseDmg * multiplier; // Daño sin mods de reducción/aumento
+    const finalModifiedDmg = modifiedBaseDmg * multiplier; // Daño con mods de reducción/aumento (para primer hit)
+
+
+    // 2. ITERAR POR CADA GOLPE DE LA CARTA (count)
+    for (let hit = 1; hit <= count; hit++) {
+        
+        hitsProcessedCount++; // Este es el N-ésimo golpe total en el Axie
+
+        let hitDmg = (hit === 1 && (reductionCount > 0 || amplificationCount > 0)) 
+                     ? finalModifiedDmg 
+                     : finalFullDmg;
+        
+        // Risky Fish Multiplier (Solo aplica a la carta 'risky')
+        if (key === "risky") {
+            let riskyMultiplier = 1;
+            if (axie.risky === 2) riskyMultiplier = 1.10; 
+            else if (axie.risky === 3) riskyMultiplier = 1.20; 
+            hitDmg *= riskyMultiplier;
+        }
+
+        hitDmg = Math.round(hitDmg); // Redondeo por golpe
+
+        // 3. APLICAR LÓGICA DE ESCUDO FRÁGIL (DOBLE DAÑO AL ESCUDO)
+        
+        // CRÍTICO: Comprobar si este golpe fue ANTES o DESPUÉS del Apply
+        const applyFragile = hitsProcessedCount > lastShieldApplyHitCount;
+
+        if (currentShield > 0 && applyFragile) {
+            // Aplicar Duplicación: El daño al escudo se duplica
+            let shieldDamage = hitDmg * 2;
+            let lifeDamage = 0;
+            
+            if (shieldDamage > currentShield) {
+                // El daño penetra el escudo
+                let remainingDamage = shieldDamage - currentShield;
+                
+                // La parte que penetra la armadura se desdobla (ej. si 20 penetra, solo 10 va a vida)
+                lifeDamage = remainingDamage / 2; 
+                
+                currentShield = 0;
+            } else {
+                // Todo el daño es absorbido por el escudo
+                currentShield -= shieldDamage;
+            }
+            
+            totalDamageToLife += Math.round(lifeDamage);
+
+        } else if (currentShield > 0 && !applyFragile) {
+            // NO Aplicar Duplicación: El golpe fue ANTES de presionar Apply
+            let lifeDamage = 0;
+
+            if (hitDmg > currentShield) {
+                lifeDamage = hitDmg - currentShield;
+                currentShield = 0;
+            } else {
+                currentShield -= hitDmg;
+            }
+
+            totalDamageToLife += Math.round(lifeDamage);
+
+        } else {
+            // No hay escudo, todo va a la vida
+            totalDamageToLife += hitDmg;
+        }
+    }
+  });
+
+  // 4. ACTUALIZAR DISPLAYS
+  axieDiv.querySelector(`#axie${i}Damage`).textContent = Math.round(totalDamageToLife);
+  
+  // Actualizar el valor del input con el escudo restante para que se muestre al hacer toggle
+  const shieldInput = axieDiv.querySelector(`.shield-input[data-index="${i}"]`);
+  if (shieldInput) {
+      const remainingShield = Math.max(0, Math.round(currentShield));
+      shieldInput.value = remainingShield > 0 ? remainingShield : '';
+      shieldInput.placeholder = '0'; 
+  }
+}
+
+function updateTotalDamage(){
+  let total=0; 
+  document.querySelectorAll(".damage-display").forEach(d=>{total+=parseInt(d.textContent);}); 
+  document.getElementById("totalDamageValue").textContent=total; 
+}
+
+function openSelector(i){
+  const popup=document.getElementById("selectPopup"),overlay=document.getElementById("overlay");
+  popup.innerHTML="";
+  AXIES_POOL.forEach(ax=>{
+    const b=document.createElement("button");
+    const img=document.createElement("img");
+    img.src=ax.img; 
+    img.style.width="80px"; 
+    img.style.height="80px"; 
+    img.style.objectFit="contain";
+    b.appendChild(img);
+    b.onclick=()=>{
+        // Copiar el axie, incluyendo los nuevos contadores
+        const newAxie = JSON.parse(JSON.stringify(ax));
+        // Transferir propiedades importantes del axie anterior
+        if(GRID_AXIES[i]) {
+            newAxie.shield = GRID_AXIES[i].shield || 0; // Conserva el valor del escudo
+            newAxie.totalHitsAtLastShieldApply = GRID_AXIES[i].totalHitsAtLastShieldApply || 0; // Conserva el estado de apply
+            newAxie.cards.forEach(newCard => {
+                const oldCard = GRID_AXIES[i].cards.find(c => c.key === newCard.key);
+                if (oldCard) {
+                    newCard.reduction = oldCard.reduction;
+                    newCard.amplification = oldCard.amplification; 
+                }
+            });
+        }
+        GRID_AXIES[i] = newAxie; 
+        closeSelector(); 
+        renderGrid(); 
+        updateTotalDamage();
+    }
+    popup.appendChild(b);
+  });
+  // Se eliminan las propiedades de estilo que duplicaban el CSS.
+  overlay.style.display="block"; 
+  popup.style.display="flex"; 
+}
+
+function closeSelector(){document.getElementById("overlay").style.display="none";document.getElementById("selectPopup").style.display="none";}
+document.getElementById("overlay").onclick=closeSelector;
+
+// LÓGICA DE RESETAR TODO ACTUALIZADA (Reset Total)
+document.getElementById("resetBtn").onclick=()=>{
+  document.querySelectorAll(".axie-card").forEach(axieDiv => {
+      resetAxieDamage(axieDiv);
+  });
+}
+
+// ====================== CALCULADORA ======================
+const display=document.getElementById("calc-display"); let current="";
+document.querySelectorAll(".calc-btn").forEach(btn=>{btn.addEventListener("click",()=>{
+  const val=btn.textContent;
+  if(val==="C") current="";
+  else if(val==="="){try{current=eval(current).toString();}catch{current="Error";}}
+  else current+=val;
+  display.textContent=current||"0";
+});});
+document.addEventListener("keydown",(e)=>{
+  // Ignora la entrada si el foco está en un campo de texto con data-calc-ignore
+  if (e.target.hasAttribute("data-calc-ignore")) return; 
+  
+  if(e.key.match(/[0-9+\-*/.]/)) current+=e.key;
+  else if(e.key==="Enter"){try{current=eval(current).toString()}catch{current="Error";}}
+  else if(e.key==="Backspace") current=current.slice(0,-1);
+  else if(e.key==="Escape") current="";
+  display.textContent=current||"0";
+});
+</script>
+</body>
+</html>
